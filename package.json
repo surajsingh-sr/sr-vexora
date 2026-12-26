@@ -1,0 +1,24 @@
+{
+  "name": "designer-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "server": "node --env-file=.env server/index.js",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router-dom": "6.28.0",
+    "framer-motion": "11.11.17",
+    "lucide-react": "0.468.0",
+    "qrcode": "1.5.4",
+    "express": "4.21.2",
+    "nodemailer": "7.0.11"
+  },
+  "devDependencies": {
+    "vite": "6.4.1",
+    "@vitejs/plugin-react": "4.3.4"
+  }
+}
