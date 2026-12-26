@@ -1,26 +1,42 @@
-# Designer portfolio
+# Vexora Portfolio
 
-## Run (Node.js 20.6 or newer)
+Graphic design portfolio website built with React and Vite.
 
-1. Open this folder in VS Code, then in a terminal: `npm install`
-2. Copy `.env.example` to `.env` and fill in your Gmail address and a Google App Password (needs 2-step verification).
-3. Terminal 1: `npm run server` Terminal 2: `npm run dev`
-4. Open http://localhost:5173
+## Run locally (Node.js 20.6 or newer)
+
+1. Install packages: `npm install`
+2. Start the website: `npm run dev`
+3. Open http://localhost:5173
+
+## Email setup (EmailJS)
+
+The booking, contact and feedback forms send email through EmailJS.
+No separate server or `.env` file is needed.
+
+1. Connect your Gmail in EmailJS.
+2. Create two templates: owner notification and client confirmation.
+3. Add the Service ID, both Template IDs and the Public Key at the top of
+   `src/components/Form.jsx`.
 
 ## Customise
 
 - Name, contacts, social links, UPI ID, card link: `src/data/site.js`
 - Services and prices: `src/data/services.js`
-- Portfolio: `src/data/projects.js` (put your images in `public/` and use `/file.jpg`)
-- Text: `src/pages/`. Colours: `src/styles/global.css`
+- Service images: `public/images/`
+- Portfolio: `src/data/projects.js`
+- Portfolio images: `public/projects/`
+- Page text: `src/pages/`
+- Colours: `src/styles/global.css`
 
-## Approving feedback
+## Deploy (Netlify)
 
-Set `"approved": true` for an entry in `server/feedback.json`, then reload the page.
+- Build command: `npm run build`
+- Publish directory: `dist`
+- Keep `public/_redirects` containing: `/*  /index.html  200`
 
-## Before going live
+## Notes
 
-- Host the API on a Node host with persistent disk (or use a database), and serve `dist/` with a fallback to `index.html`.
-- Add rate limiting and spam protection to the forms.
-- Card payments are not verified by this site: check your gateway dashboard before starting work.
-- Review the policy text so it matches how you work.
+- Feedback is received by email and is not published automatically.
+- Card payments are not verified by this site. Check your payment gateway
+  before starting work.
+- The `server/` folder is from the earlier setup and is not used with EmailJS.
